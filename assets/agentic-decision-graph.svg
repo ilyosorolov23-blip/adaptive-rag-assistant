@@ -1,0 +1,74 @@
+<svg viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'IBM Plex Mono', Menlo, monospace">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#8892a6"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#f1555f"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="620" fill="#0b0f16"/>
+
+  <!-- question -->
+  <rect x="410" y="18" width="160" height="46" rx="23" fill="#121826" stroke="#34405a"/>
+  <text x="490" y="46" fill="#e8ecf4" font-size="14" text-anchor="middle">question</text>
+
+  <!-- retrieve -->
+  <rect x="410" y="100" width="160" height="46" rx="10" fill="#121826" stroke="#4c8dff" stroke-width="1.5"/>
+  <text x="490" y="128" fill="#4c8dff" font-size="14" text-anchor="middle">retrieve</text>
+
+  <!-- grade documents -->
+  <rect x="380" y="182" width="220" height="46" rx="10" fill="#121826" stroke="#f0a93a" stroke-width="1.5"/>
+  <text x="490" y="210" fill="#f0a93a" font-size="14" text-anchor="middle">grade documents</text>
+
+  <!-- diamond: relevant? -->
+  <polygon points="490,246 590,296 490,346 390,296" fill="#161d2c" stroke="#f0a93a" stroke-width="1.5"/>
+  <text x="490" y="292" fill="#e8ecf4" font-size="13" text-anchor="middle">relevant?</text>
+  <text x="490" y="308" fill="#8892a6" font-size="11" text-anchor="middle">(any kept)</text>
+
+  <!-- weak/none -> web search -->
+  <text x="655" y="286" fill="#8892a6" font-size="11">weak / none</text>
+  <rect x="740" y="264" width="160" height="46" rx="10" fill="#121826" stroke="#b083f0" stroke-width="1.5"/>
+  <text x="820" y="292" fill="#b083f0" font-size="14" text-anchor="middle">web search</text>
+
+  <!-- yes -> generate -->
+  <text x="500" y="378" fill="#8892a6" font-size="11">yes</text>
+  <rect x="410" y="392" width="160" height="46" rx="10" fill="#121826" stroke="#33d6a6" stroke-width="1.5"/>
+  <text x="490" y="420" fill="#33d6a6" font-size="14" text-anchor="middle">generate</text>
+
+  <!-- diamond: grounded? -->
+  <polygon points="490,458 610,510 490,562 370,510" fill="#161d2c" stroke="#33d6a6" stroke-width="1.5"/>
+  <text x="490" y="506" fill="#e8ecf4" font-size="13" text-anchor="middle">grounded?</text>
+  <text x="490" y="522" fill="#8892a6" font-size="11" text-anchor="middle">answers it?</text>
+
+  <!-- not grounded -> back to generate (loop) -->
+  <path d="M 610 500 C 700 470 700 420 570 405" fill="none" stroke="#f1555f" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="700" y="450" fill="#f1555f" font-size="11">not grounded → regenerate</text>
+
+  <!-- not useful -> web search (loop back up) -->
+  <path d="M 400 545 C 250 560 220 340 740 288" fill="none" stroke="#b083f0" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="230" y="480" fill="#b083f0" font-size="11" transform="rotate(-90 230 480)">not useful → web</text>
+
+  <!-- useful -> done -->
+  <rect x="410" y="588" width="160" height="0" />
+  <circle cx="490" cy="600" r="0"/>
+  <text x="500" y="590" fill="#8892a6" font-size="11"></text>
+
+  <!-- arrows -->
+  <line x1="490" y1="64" x2="490" y2="98" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="146" x2="490" y2="180" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="228" x2="490" y2="244" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="296" x2="738" y2="290" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="820" y1="310" x2="570" y2="406" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="346" x2="490" y2="390" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="438" x2="490" y2="456" stroke="#8892a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- yes (useful) -> END -->
+  <line x1="490" y1="562" x2="490" y2="600" stroke="#33d6a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="500" y="580" fill="#33d6a6" font-size="11">yes</text>
+  <circle cx="490" cy="600" r="16" fill="#0b0f16" stroke="#33d6a6" stroke-width="2"/>
+  <text x="490" y="605" fill="#33d6a6" font-size="12" text-anchor="middle">✓</text>
+
+  <text x="20" y="610" fill="#5b6478" font-size="11">A retry cap on generation + web-search retries guarantees the graph always terminates.</text>
+</svg>
